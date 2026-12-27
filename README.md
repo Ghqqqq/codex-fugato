@@ -40,7 +40,7 @@ Try these in Codex, starting with a read-only assignment.
 | `fugato-review` | Run an adversarial Claude review of working-tree, branch or commit changes. |
 | `fugato-orchestrate` | Choose a workflow, check capabilities, monitor jobs and recover interrupted work. |
 
-Skills guide the chair. The server owns job state, exact session binding, approval resolution, tool evidence and forum rules. `fugato_mode` saves a session preference with `on`, `off` or `status`. The optional UserPromptSubmit hook reminds the chair after the user trusts it. Concurrency and round limits are chair instructions.
+Skills guide the chair. The server owns job state, exact session binding, approval resolution, tool evidence and forum rules. `fugato_mode` saves a session preference with `on`, `off` or `status`. The optional UserPromptSubmit hook reminds the chair of a saved mode, a waiting question or an unread report after the user trusts it. Until then Codex stops at "Hooks need review" on every start. Choose "Trust all and continue" once, or "Continue without trusting", which leaves everything except the reminder working. A new plugin version asks again. Concurrency and round limits are chair instructions.
 
 ## A worker's lifecycle
 
@@ -73,7 +73,7 @@ Gemini uses `backend="antigravity"` with explicitly authorized `sandbox="danger-
 
 ## Live and Herdr Link
 
-[Integration contract](docs/herdr.md) covers the per-thread identity, journal, display states and privacy boundaries. The phone displays questions read-only. A separate Herdr Link build with the Codex reader is required. The plugin opens no network listener in production.
+[Integration contract](docs/herdr.md) covers the per-thread identity, journal, display states and privacy boundaries. The phone displays questions read-only. A separate Herdr Link build with the Codex reader is required. It also shows the hook question, the plugin's skills after `$`, and each dispatch and report in the conversation. The plugin opens no network listener in production.
 
 ## Development
 
