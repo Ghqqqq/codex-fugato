@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "fugato": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const path=require('node:path'),os=require('node:os');const home=process.env.CODEX_HOME || path.join(os.homedir(),'.codex');if(!path.isAbsolute(home)) throw new Error('CODEX_HOME must be absolute');const main=path.join(home,\"plugins/cache/fugato-local/codex-fugato/0.1.0/server/dist/index.mjs\");process.argv.splice(1,0,main,'--host=codex');import(require('node:url').pathToFileURL(main).href)"
+      ],
+      "env_vars": [
+        "CODEX_HOME",
+        "CLAUDE_CONFIG_DIR",
+        "FUGATO_CLAUDE_BIN",
+        "FUGATO_CLAUDE_MODEL",
+        "FUGATO_CLAUDE_EFFORT",
+        "FUGATO_ANTIGRAVITY_BIN"
+      ],
+      "tool_timeout_sec": 150
+    }
+  }
+}

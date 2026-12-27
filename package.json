@@ -1,0 +1,32 @@
+{
+  "name": "codex-fugato",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Coordinate Claude Code and Gemini workers from Codex.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "build:ui": "node server/ui/build-ui.mjs",
+    "build:server": "node server/build-server.mjs",
+    "build": "npm run build:ui && npm run build:server && node scripts/package-plugin.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "preview": "npm run build:ui && node server/ui/preview/build-preview.mjs",
+    "test": "node --test tests/runtime.test.mjs tests/forum.test.mjs tests/mcp-server.test.mjs tests/hook.test.mjs tests/multi-process.test.mjs tests/conversation-scope.test.mjs tests/state-safety.test.mjs tests/turn-safety.test.mjs tests/ui-logic.test.mjs tests/providers.test.mjs tests/host.test.mjs",
+    "verify": "npm run typecheck && npm run build && npm test",
+    "sync": "node scripts/sync.mjs",
+    "test:cli": "node scripts/cli-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "esbuild": "^0.25.0",
+    "preact": "^10.29.8",
+    "typescript": "^6.0.3"
+  }
+}

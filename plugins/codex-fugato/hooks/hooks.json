@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type":"command", "command":"node \"\u0024{PLUGIN_ROOT}/hooks/remind.mjs\"", "timeout":5 }] }
+    ]
+  }
+}
