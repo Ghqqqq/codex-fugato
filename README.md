@@ -1,14 +1,49 @@
-# Codex Fugato
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/codex-fugato-banner-dark.svg">
+  <img src="docs/assets/codex-fugato-banner-light.svg" alt="Codex Fugato, for Codex: a sheep, a dog, an owl and another dog step one after another onto the rails of a pasture fence, like the voices of a fugue onto a stave" width="100%">
+</picture>
 
-Run Claude Code and Gemini workers from Codex. Give each a bounded brief, watch commands and edits, answer a question in the middle of a turn, and return unfinished work to its original session.
+**Run Claude Code and Gemini workers from Codex.**
+Give each a bounded brief, watch its commands and edits, answer a question in the
+middle of a turn, and send unfinished work back to the session it came from.
+
+<a href="#the-family">The family</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#workflows">Workflows</a> &nbsp;·&nbsp; <a href="#a-workers-lifecycle">Lifecycle</a> &nbsp;·&nbsp; <a href="#live-and-herdr-link">Live and Herdr Link</a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fugato-live-split-dark.png">
+  <img src="docs/assets/fugato-live-split-light.png" alt="Fugato Live: a dog named Hopper sits with an exclamation mark because Claude asks for permission to run a test, while a sheep and an owl keep working. The question is open on the right with the answers Allow once and Deny" width="100%">
+</picture>
+
+<p align="center"><sub>Fugato Live in its preview, with example data. In a terminal the same workers show in Herdr Link.</sub></p>
+
+## The family
+
+Every assistant is an animal, in the terminal, in the side pane and on the phone: the dog is Claude, the sheep Codex, the owl Gemini. It walks while it works, sits and looks at you when it needs an answer, and lies down when it is done.
+
+<table>
+<tr>
+<td width="76" align="center"><img src="docs/assets/pasture/claude.svg" width="48" alt="A dog"></td>
+<td><b><a href="https://github.com/Ghqqqq/fugato">Fugato</a></b><br>Claude Code leads. It sends out Codex and Gemini workers.</td>
+</tr>
+<tr>
+<td width="76" align="center"><img src="docs/assets/pasture/agy.svg" width="48" alt="An owl"></td>
+<td><b><a href="https://github.com/Ghqqqq/anti-fugato">Anti-Fugato</a></b><br>Antigravity leads. It sends out Codex and Claude workers.</td>
+</tr>
+<tr>
+<td width="76" align="center"><img src="docs/assets/pasture/codex.svg" width="48" alt="A sheep"></td>
+<td><b>Codex Fugato</b> (this repository)<br>Codex leads. It sends out Claude and Gemini workers.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/assets/pasture/claude.svg" width="22" alt=""><img src="docs/assets/pasture/codex.svg" width="22" alt=""><img src="docs/assets/pasture/agy.svg" width="22" alt=""></td>
+<td><b><a href="https://github.com/Ghqqqq/herdr-link">Herdr Link</a></b><br>All of them in one terminal and on your iPhone: read, answer, approve and send out workers from anywhere.</td>
+</tr>
+</table>
 
 | Chair | External workers | Runtime |
 | --- | --- | --- |
-| [Fugato](https://github.com/Ghqqqq/fugato) in Claude Code | Codex, Gemini | Codex app-server and Antigravity ACP |
-| [Anti-Fugato](https://github.com/Ghqqqq/anti-fugato) in Antigravity | Codex, Claude | Codex app-server and Claude print |
+| Fugato in Claude Code | Codex, Gemini | Codex app-server and Antigravity ACP |
+| Anti-Fugato in Antigravity | Codex, Claude | Codex app-server and Claude print |
 | Codex Fugato in Codex | Claude, Gemini | Claude print and Antigravity ACP |
-
-![Fugato Live showing a Claude approval alongside a Codex and a Gemini worker in a simulated MCP Apps host](docs/live.png)
 
 ## Install
 
@@ -73,7 +108,7 @@ Gemini uses `backend="antigravity"` with explicitly authorized `sandbox="danger-
 
 ## Live and Herdr Link
 
-[Integration contract](docs/herdr.md) covers the per-thread identity, journal, display states and privacy boundaries. The phone displays questions read-only. A separate Herdr Link build with the Codex reader is required. It also shows the hook question, the plugin's skills after `$`, and each dispatch and report in the conversation. The plugin opens no network listener in production.
+[Integration contract](docs/herdr.md) covers the per-thread identity, journal, display states and privacy boundaries. The phone displays questions read-only. [Herdr Link](https://github.com/Ghqqqq/herdr-link) 3.0 or later reads the jobs. It also shows the hook question, the plugin's skills after `$`, and each dispatch and report in the conversation. The plugin opens no network listener in production.
 
 ## Development
 

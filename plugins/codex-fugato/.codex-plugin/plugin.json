@@ -1,6 +1,6 @@
 {
   "name": "codex-fugato",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run Claude Code and Gemini workers from Codex. Inspect their actions, answer questions, steer and resume exact sessions.",
   "author": { "name": "Ghqqqq" },
   "license": "Apache-2.0",
@@ -10,6 +10,8 @@
     "displayName": "Codex Fugato",
     "shortDescription": "Coordinate Claude and Gemini from Codex",
     "category": "Developer Tools",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg",
     "defaultPrompt": ["Pair with Claude to fix the failing test", "Review this change with Claude", "Start a mixed roundtable on this design"]
   }
 }
